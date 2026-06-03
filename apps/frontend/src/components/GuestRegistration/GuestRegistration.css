@@ -1,0 +1,498 @@
+@page {
+  size: A4 portrait;
+  margin: 3mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+
+  padding: 0;
+
+  background: #dcdcdc;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===================== */
+/* MAIN PAGE */
+/* ===================== */
+
+#root {
+  overflow-x: auto;
+}
+.a4 {
+  width: 204mm;
+
+  min-height: 291mm;
+
+  margin: auto;
+
+  padding: 8mm 7mm 8mm 7mm;
+
+  background: white;
+
+  color: #111;
+
+  border: 1px solid #bcbcbc;
+}
+
+.sheet {
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* ===================== */
+/* HEADER */
+/* ===================== */
+
+.top {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  min-height: 64px;
+
+  margin-bottom: 8px;
+}
+
+.logoWrap {
+  display: flex;
+
+  gap: 10px;
+
+  align-items: flex-start;
+}
+
+.logo {
+  font-family: serif;
+  font-size: 36px;
+
+  font-weight: 700;
+
+  line-height: 0.82;
+
+  letter-spacing: -1px;
+}
+
+.logo span {
+  display: block;
+  font-family: sans-serif;
+  text-align: right;
+
+  margin-top: 2px;
+
+  font-size: 16px;
+}
+
+.addr {
+  font-size: 8.5px;
+
+  line-height: 1.25;
+
+  margin-top: 2px;
+
+  max-width: 240px;
+}
+
+.check {
+  width: 210px;
+
+  border: 2px solid black;
+
+  border-radius: 10px;
+
+  padding: 6px 4px;
+
+  text-align: center;
+
+  font-weight: bold;
+
+  font-size: 16px;
+
+  line-height: 1;
+}
+
+.parking {
+  text-decoration: underline;
+}
+
+.check div {
+  padding: 1px 0;
+}
+
+.leftHeader {
+  align-self: center;
+}
+
+.cardSection {
+  min-width: 70px;
+
+  text-align: center;
+
+  margin-top: 6px;
+}
+
+.cardNo {
+  color: red;
+
+  font-size: 28px;
+
+  font-weight: bold;
+}
+
+.title {
+  text-align: right;
+
+  font-size: 15px;
+
+  font-weight: bold;
+
+  margin-bottom: 6px;
+
+  margin-right: 2px;
+}
+
+/* ===================== */
+/* MAIN TABLE */
+/* ===================== */
+
+.mainTable {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.mainTable td {
+  border: 1px solid #9d9d9d;
+
+  height: 28px;
+
+  padding: 3px 6px;
+
+  vertical-align: middle;
+
+  font-size: 10px;
+}
+
+/* make ALL labels bold */
+
+.mainTable td:not(:has(input)) {
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.paymentHeader {
+  background: #f0f0f0;
+
+  text-align: center;
+
+  font-weight: bold;
+}
+
+/* ===================== */
+/* INPUT */
+/* ===================== */
+
+input {
+  width: 100%;
+
+  min-width: 0;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  border-bottom: 1px dotted #777;
+
+  height: 16px;
+
+  font-size: 10px;
+
+  font-weight: 400;
+}
+
+/* ===================== */
+/* FOREIGN SECTION */
+/* ===================== */
+
+.foreignHeader {
+  border-left: 1px solid #9d9d9d;
+
+  border-right: 1px solid #9d9d9d;
+
+  border-bottom: 1px solid #9d9d9d;
+
+  background: #d7d7d7;
+
+  padding: 6px;
+
+  text-align: center;
+
+  font-size: 13px;
+
+  font-weight: bold;
+}
+
+.foreignGrid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  border: 1px solid #9d9d9d;
+
+  border-top: none;
+}
+
+.passport,
+.visa {
+  padding: 10px;
+
+  min-height: 280px;
+}
+
+.passport {
+  border-right: 1px solid #9d9d9d;
+}
+
+.passport h4,
+.visa h4 {
+  margin-top: 0;
+
+  margin-bottom: 8px;
+
+  font-size: 12px;
+
+  font-weight: bold;
+}
+
+/* labels bold */
+
+.passport label,
+.visa label {
+  display: grid;
+
+  grid-template-columns: 165px 1fr;
+
+  align-items: center;
+
+  margin-bottom: 3px;
+
+  gap: 6px;
+
+  min-height: 24px;
+
+  font-size: 10px;
+
+  font-weight: 700;
+}
+
+/* values normal */
+
+.passport label input,
+.visa label input {
+  font-weight: 400;
+}
+
+.visa label input {
+  margin-left: 5px;
+}
+
+.yesNo {
+  margin-top: 14px;
+
+  font-size: 11px;
+
+  font-weight: bold;
+}
+
+/* ===================== */
+/* TERMS */
+/* ===================== */
+
+.terms {
+  border-left: 1px solid #9d9d9d;
+
+  border-right: 1px solid #9d9d9d;
+
+  border-bottom: 1px solid #9d9d9d;
+
+  padding: 8px;
+
+  font-size: 9px;
+
+  line-height: 1.45;
+}
+
+.terms ol {
+  margin: 0;
+
+  padding-left: 18px;
+}
+
+.terms li {
+  margin-bottom: 4px;
+}
+
+/* ===================== */
+/* SIGNATURE */
+/* ===================== */
+
+.signatureRow {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  padding: 8px;
+
+  min-height: 80px;
+
+  border-left: 1px solid #9d9d9d;
+
+  border-right: 1px solid #9d9d9d;
+
+  border-bottom: 1px solid #9d9d9d;
+}
+
+.signatureCanvas {
+  margin-top: 8px;
+
+  width: 280px;
+
+  height: 58px;
+
+  border: 1px solid #bbb;
+
+  background: white;
+
+  touch-action: none;
+}
+
+/* ===================== */
+/* BOTTOM GRID */
+/* ===================== */
+
+.bottomTable {
+  width: 100%;
+
+  border-collapse: collapse;
+}
+
+.bottomTable td {
+  border: 1px solid #9d9d9d;
+
+  text-align: center;
+
+  height: 24px;
+
+  font-size: 10px;
+
+  font-weight: 700;
+}
+
+.bottomTable input {
+  font-weight: 400;
+}
+
+/* ===================== */
+/* FOOTER */
+/* ===================== */
+
+.turnOver {
+  text-align: right;
+
+  margin-top: 8px;
+
+  font-size: 10px;
+
+  font-style: italic;
+}
+
+/* ===================== */
+/* PRINT */
+/* ===================== */
+
+@media print {
+  body {
+    background: white;
+
+    padding: 0;
+  }
+
+  .sheet {
+    box-shadow: none;
+
+    border: none;
+
+    margin: 0;
+  }
+}
+
+.yesNo {
+  margin-top: 14px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  font-size: 11px;
+
+  font-weight: bold;
+}
+
+.yesNoLabel {
+  margin-right: 10px;
+}
+
+.yesNo label {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  font-weight: normal;
+}
+
+.radioOption input {
+  width: auto;
+
+  height: auto;
+
+  margin: 0;
+
+  transform: scale(0.95);
+}
+.signatureActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.clearSignatureBtn {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.clearSignatureBtn:hover {
+  background: #f5f5f5;
+}
+
+.guestSignature {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}

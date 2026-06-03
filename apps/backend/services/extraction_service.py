@@ -1,0 +1,12 @@
+import requests
+
+EXTRACT_SERVICE_URL = "http://extract_info_service:8091/extract"
+# EXTRACT_SERVICE_URL = "http://localhost:8091/extract"
+
+
+def extract_document(document):
+
+    print("Sending request to extraction service")
+    response = requests.post(EXTRACT_SERVICE_URL, json={"document": document})
+
+    return response.json()

@@ -1,0 +1,46 @@
+services:
+  frontend:
+    build: ./apps/frontend
+
+  backend:
+    build: ./apps/backend
+    ports:
+      - "5001:5000"
+    environment:
+      DATABASE_URL: postgresql://phoenix:phoenix%40123@postgres:5432/phoenix
+    depends_on:
+      - postgres
+
+  extract_info_service:
+    build: ./services/extract_info_service
+    ports:
+      - "8080:8080"
+
+  nginx:
+    image: nginx:latest
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - frontend
+      - backend
+      - extract_info_service
+  postgres:
+    image: postgres:16
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: phoenix
+      POSTGRES_USER: phoenix
+      POSTGRES_PASSWORD: phoenix@123
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

@@ -1,0 +1,24 @@
+from flask import Blueprint
+from flask import request
+from flask import jsonify
+
+from services.extraction_service import extract_document
+
+extraction_routes = Blueprint("extraction_routes", __name__)
+
+
+@extraction_routes.route("/api/extract", methods=["POST"])
+def extract():
+
+    print("Received request for document extraction")
+    data = request.json
+
+    document = data.get("document")
+
+    if not document:
+
+        return jsonify({"success": False, "message": "Document missing"}), 400
+
+    response = extract_document(document)
+
+    return jsonify(response)

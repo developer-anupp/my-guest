@@ -1,0 +1,85 @@
+:root {
+  /* ===================================
+     BRAND COLORS
+     =================================== */
+
+  --primary-color: #d4af37;
+  --primary-light: #ecd58a;
+  --primary-dark: #b8860b;
+
+  --secondary-color: #6f4a2d;
+  --secondary-light: #8a623f;
+  --secondary-dark: #4a2e1c;
+
+  --tertiary-color: #2a160d;
+
+  /* ===================================
+     NEUTRALS
+     =================================== */
+
+  --white: #ffffff;
+  --off-white: #f8f4ef;
+
+  /* ===================================
+     TEXT
+     =================================== */
+
+  --text-primary: #ffffff;
+  --text-secondary: #eadccf;
+  --text-dark: #2b1c12;
+
+  /* ===================================
+     SURFACES
+     =================================== */
+
+  --surface-glass: rgba(255, 255, 255, 0.08);
+  --surface-card: rgba(255, 255, 255, 0.06);
+
+  /* ===================================
+     BORDERS
+     =================================== */
+
+  --border-light: rgba(255, 255, 255, 0.12);
+
+  /* ===================================
+     SHADOWS
+     =================================== */
+
+  --shadow-lg: 0 25px 60px rgba(0, 0, 0, 0.35);
+
+  /* ===================================
+     BACKGROUND
+     =================================== */
+
+  --bg-main: linear-gradient(
+    180deg,
+    var(--tertiary-color) 0%,
+    var(--secondary-dark) 20%,
+    var(--secondary-color) 50%,
+    var(--secondary-light) 75%,
+    var(--secondary-color) 100%
+  );
+
+  /* ===================================
+     BUTTONS / ICONS
+     =================================== */
+
+  --primary-gradient: linear-gradient(
+    135deg,
+    var(--primary-dark),
+    var(--primary-color),
+    var(--primary-light)
+  );
+
+  /* ===================================
+     CARDS
+     =================================== */
+
+  --card-gradient: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.03)
+  );
+
+  --glass-highlight: rgba(255, 255, 255, 0.05);
+}
