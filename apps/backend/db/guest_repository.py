@@ -1,15 +1,16 @@
+from utils.date import parse_date
 from db.database import SessionLocal
+from models.guest import Guest
+from utils.file_storage import save_signature
 
-from db.models import Guest
 
-
-def find_by_phone(phone):
+def find_by_mobile(mobile):
 
     session = SessionLocal()
 
     try:
 
-        return session.query(Guest).filter(Guest.phone == phone).first()
+        return session.query(Guest).filter(Guest.mobile == mobile).first()
 
     finally:
 
@@ -23,13 +24,20 @@ def create_guest(data):
     try:
 
         guest = Guest(
-            given_name=data.get("givenName"),
-            surname=data.get("surname"),
-            phone=data.get("phone"),
+            name=data.get("name"),
+            mobile=data.get("mobile"),
             email=data.get("email"),
-            nationality=data.get("nationality"),
-            date_of_birth=data.get("dateOfBirth"),
+            date_of_birth=parse_date(data.get("dateOfBirth")),
             gender=data.get("gender"),
+            nationality=data.get("nationality"),
+            address=data.get("address"),
+            document_type=data.get("documentType"),
+            document_number=data.get("documentNumber"),
+            document_path=data.get("capturedDocument"),
+            is_foreign_national=data.get(
+                "isForeignNational",
+                False,
+            ),
         )
 
         session.add(guest)
@@ -51,15 +59,35 @@ def update_guest(guest_id, data):
 
     try:
 
-        guest = session.query(Guest).filter(Guest.guest_id == guest_id).first()
+        guest = session.query(Guest).filter(Guest.id == guest_id).first()
 
-        guest.given_name = data.get("givenName")
-        guest.surname = data.get("surname")
-        guest.phone = data.get("phone")
+        if not guest:
+            return None
+
+        guest.name = data.get("name")
+
+        guest.mobile = data.get("mobile")
+
         guest.email = data.get("email")
-        guest.nationality = data.get("nationality")
-        guest.date_of_birth = data.get("dateOfBirth")
+
+        guest.date_of_birth = parse_date(data.get("dateOfBirth"))
+
         guest.gender = data.get("gender")
+
+        guest.nationality = data.get("nationality")
+
+        guest.address = data.get("address")
+
+        guest.document_type = data.get("documentType")
+
+        guest.document_number = data.get("documentNumber")
+
+        guest.document_path = save_signature(data.get("capturedDocument"))
+
+        guest.is_foreign_national = data.get(
+            "isForeignNational",
+            False,
+        )
 
         session.commit()
 

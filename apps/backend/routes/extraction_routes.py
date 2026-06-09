@@ -11,14 +11,13 @@ extraction_routes = Blueprint("extraction_routes", __name__)
 def extract():
 
     print("Received request for document extraction")
-    data = request.json
+    data = request.get_json()
 
-    document = data.get("document")
-
-    if not document:
+    documents = data.get("documents", [])
+    if not documents:
 
         return jsonify({"success": False, "message": "Document missing"}), 400
 
-    response = extract_document(document)
+    response = extract_document(documents)
 
     return jsonify(response)

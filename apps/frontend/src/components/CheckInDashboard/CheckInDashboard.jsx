@@ -3,19 +3,21 @@ import { useNavigate } from "react-router-dom";
 
 import { Camera, Upload } from "lucide-react";
 
-import { useGuest } from "../../context/GuestContext";
-import { processDocument } from "../../utils/processDocument";
+import { useGuest } from "@src/context/GuestContext";
+import { processDocument } from "@src/utils/processDocument";
 import "./CheckInDashboard.css";
 
 export default function CheckInDashboard() {
   const navigate = useNavigate();
+
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-  const { updateGuestSession } = useGuest();
+  const { updateGuestSession, uploadedDocuments, addDocument, removeDocument } =
+    useGuest();
 
   const fileInputRef = useRef(null);
-
   const cameraInputRef = useRef(null);
+
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const streamRef = useRef(null);
@@ -23,6 +25,13 @@ export default function CheckInDashboard() {
   const [cameraOpen, setCameraOpen] = useState(false);
 
   const [loading, setLoading] = useState(false);
+
+  // const [uploadedDocuments, setUploadedDocuments] = useState([]);
+  const [captureCount, setCaptureCount] = useState(0);
+
+  const openUpload = () => {
+    fileInputRef.current?.click();
+  };
 
   const openCamera = async () => {
     try {
@@ -57,9 +66,10 @@ export default function CheckInDashboard() {
 
     setCameraOpen(false);
   };
-  const openUpload = () => {
-    fileInputRef.current?.click();
-  };
+
+  // const removeDocument = (id) => {
+  //   setUploadedDocuments((prev) => prev.filter((doc) => doc.id !== id));
+  // };
 
   const handleUpload = async (e) => {
     try {
@@ -76,47 +86,16 @@ export default function CheckInDashboard() {
 
       reader.onload = async (event) => {
         const document = event.target.result;
-        console.log("File Type:" + file.type);
-
-        console.log("File Size:" + file.size);
-
-        console.log("Source Type:" + sourceType);
-        console.log("Document Length:" + event.target.result?.length);
-
-        try {
-          await processDocument({
-            document,
-            sourceType,
-            updateGuestSession,
-            navigate,
-          });
-        } catch (err) {
-          console.log("Process Document Error:" + err);
-
-          console.log(err || "Unable to process Image");
-        } finally {
-          setLoading(false);
-
-          if (fileInputRef.current) {
-            fileInputRef.current.value = "";
-          }
-
-          if (cameraInputRef.current) {
-            cameraInputRef.current.value = "";
-          }
-        }
+        await extractGuestInfo(file.name, file.type, document, sourceType);
       };
 
       reader.readAsDataURL(file);
     } catch (err) {
-      console.log("Process Document Error:", err);
-
-      console.log(err?.message || "Unable to process document");
+      console.error("handleUpload() Error:", err);
     }
   };
 
   const handleCapture = async () => {
-    console.log("is mobile " + isMobile);
     if (isMobile) {
       cameraInputRef.current?.click();
       return;
@@ -125,6 +104,37 @@ export default function CheckInDashboard() {
     await openCamera();
   };
 
+  const extractGuestInfo = async (fileName, fileType, document, sourceType) => {
+    try {
+      const extractedResponse = await processDocument({
+        document,
+      });
+      const { success, data: extractedData } = extractedResponse;
+      if (extractedResponse && success) {
+        addDocument({
+          id: crypto.randomUUID(),
+          name: fileName,
+          type: fileType,
+          sourceType,
+          extractedData,
+          document,
+        });
+      } else {
+        alert("Document processing failed, please try again.");
+      }
+    } catch (err) {
+      console.log("Process Document Error:", err);
+    } finally {
+      setLoading(false);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+
+      if (cameraInputRef.current) {
+        cameraInputRef.current.value = "";
+      }
+    }
+  };
   const captureImage = async () => {
     try {
       setLoading(true);
@@ -140,77 +150,60 @@ export default function CheckInDashboard() {
       context.drawImage(video, 0, 0);
 
       const document = canvas.toDataURL("image/jpeg", 0.95);
-
-      await processDocument({
+      await extractGuestInfo(
+        `Capture ${captureNumber}`,
+        "image/jpeg",
         document,
-        sourceType: "camera",
-        updateGuestSession,
-        navigate,
-      });
+        "camera",
+      );
 
-      closeCamera();
+      const captureNumber = captureCount + 1;
+      setCaptureCount(captureNumber);
+
+      console.log("Document added successfully");
     } catch (err) {
-      console.error(err);
-      console.log("Unable to process document " + err);
-    } finally {
-      setLoading(false);
+      console.error("captureImage() Error:", err);
     }
   };
+
+  const continueToRegistration = () => {
+    if (uploadedDocuments.length === 0) {
+      alert("Please upload at least one identification document.");
+      return;
+    }
+
+    updateGuestSession({
+      uploadedDocuments,
+      documentsUploaded: true,
+    });
+
+    navigate("/guest-registration");
+  };
+
   const dashboardTiles = [
-    // {
-    //   title: "Scan ID",
-
-    //   subtitle: "Scan passport or ID document using optimized scan mode",
-
-    //   icon: <ScanLine size={42} />,
-
-    //   action: openCamera,
-    // },
-
     {
-      title: "Capture ID",
-
-      subtitle: "Capture document directly using device camera",
-
+      title: (
+        <p>
+          Capture ID <span className="primaryGuest">{` (Primary Guest)`}</span>
+        </p>
+      ),
+      subtitle: "Take one or more photos of the identification documents.",
       icon: <Camera size={42} />,
-
       action: handleCapture,
     },
 
     {
-      title: "Upload ID",
-
-      subtitle: "Upload passport or ID image from your device",
-
+      title: (
+        <p>
+          Upload ID <span className="primaryGuest">{` (Primary Guest)`}</span>
+        </p>
+      ),
+      subtitle: "Upload one or more document images or PDF files.",
       icon: <Upload size={42} />,
-
       action: openUpload,
     },
-
-    // {
-    //   title: "Phone Search",
-
-    //   subtitle: "Find returning guest using phone number",
-
-    //   icon: <Search size={42} />,
-
-    //   action: () => {
-    //     console.log("Phone search pending");
-    //   },
-    // },
-
-    // {
-    //   title: "Booking Search",
-
-    //   subtitle: "Retrieve guest using booking ID",
-
-    //   icon: <Receipt size={42} />,
-
-    //   action: () => {
-    //     console.log("Booking search pending");
-    //   },
-    // },
   ];
+  console.log("uploaded ", uploadedDocuments);
 
   return (
     <div className="dashboardPage">
@@ -219,10 +212,11 @@ export default function CheckInDashboard() {
           {" "}
           <div className="loaderCard">
             {" "}
-            <div className="loaderSpinner" />
-            ```
-            <div className="loaderText">Extracting document information...</div>
-          </div>
+            <div className="loaderSpinner" />{" "}
+            <div className="loaderText">
+              Extracting document information...{" "}
+            </div>{" "}
+          </div>{" "}
         </div>
       )}
 
@@ -231,30 +225,55 @@ export default function CheckInDashboard() {
           <div className="mini">PHOENIX HOLIDAYS</div>
 
           <h1>Guest Check-In</h1>
-
-          {/* <p>
-            Premium AI-powered onboarding experience for seamless guest
-            registration
-          </p> */}
+          <p className="dashboardHint">
+            Start by adding identification documents for the Primary Guest.
+          </p>
         </div>
 
         <div className="tileGrid">
-          {dashboardTiles.map((tile, index) => {
-            return (
-              <div key={index} className="tile" onClick={tile.action}>
-                <div className="iconWrap">{tile.icon}</div>
-                <div className="tileContent">
-                  <div className="tileTitle">{tile.title}</div>
+          {dashboardTiles.map((tile, index) => (
+            <div key={index} className="tile" onClick={tile.action}>
+              <div className="iconWrap">{tile.icon}</div>
 
-                  <div className="tileSub">{tile.subtitle}</div>
-                  {/* <div className="tileArrow">
-                    <ArrowRight size={18} />
-                  </div> */}
-                </div>
+              <div className="tileContent">
+                <div className="tileTitle">{tile.title}</div>
+
+                <div className="tileSub">{tile.subtitle}</div>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
+        <div className="instructionHint">
+          Additional guest documents can be added later during check-in.
+        </div>
+
+        {uploadedDocuments.length > 0 && (
+          <div className="uploadedDocumentsSection">
+            <h3>Uploaded Documents</h3>
+
+            {uploadedDocuments.map((doc) => (
+              <div key={doc.id} className="uploadedDocument">
+                <div className="documentInfo">
+                  {doc.document && (
+                    <img
+                      src={doc.document}
+                      alt={doc.name}
+                      className="documentThumbnail"
+                    />
+                  )}
+
+                  <div>
+                    <strong>{doc.name}</strong>
+                  </div>
+                </div>
+
+                <button type="button" onClick={() => removeDocument(doc.id)}>
+                  Remove
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="footerText">AI POWERED GUEST EXPERIENCE PLATFORM</div>
       </div>
@@ -263,9 +282,7 @@ export default function CheckInDashboard() {
         ref={fileInputRef}
         type="file"
         accept="image/*,application/pdf"
-        style={{
-          display: "none",
-        }}
+        style={{ display: "none" }}
         onChange={handleUpload}
       />
 
@@ -274,14 +291,17 @@ export default function CheckInDashboard() {
         type="file"
         accept="image/*"
         capture="environment"
-        style={{
-          display: "none",
-        }}
+        style={{ display: "none" }}
         onChange={handleUpload}
       />
+
       {cameraOpen && (
         <div className="cameraModal">
           <div className="cameraBox">
+            <div className="cameraInstructions">
+              Take all required document photos. Tap Done when finished.
+            </div>
+
             <video ref={videoRef} autoPlay playsInline />
 
             <div className="cameraActions">
@@ -293,19 +313,30 @@ export default function CheckInDashboard() {
                 Capture
               </button>
 
-              <button className="cancelBtn" onClick={closeCamera}>
-                Cancel
+              <button className="doneBtn" onClick={closeCamera}>
+                Done
               </button>
             </div>
           </div>
         </div>
       )}
+
       <canvas
         ref={canvasRef}
         style={{
           display: "none",
         }}
       />
+      <div className="actionFooter">
+        <button
+          type="button"
+          className="nextBtn"
+          disabled={uploadedDocuments.length === 0}
+          onClick={continueToRegistration}
+        >
+          Continue to Registration
+        </button>
+      </div>
     </div>
   );
 }

@@ -23,25 +23,7 @@ body {
 
 #root {
   overflow-x: auto;
-}
-.a4 {
-  width: 204mm;
-
-  min-height: 291mm;
-
-  margin: auto;
-
-  padding: 8mm 7mm 8mm 7mm;
-
-  background: white;
-
-  color: #111;
-
-  border: 1px solid #bcbcbc;
-}
-
-.sheet {
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.15);
+  padding-bottom: 80px;
 }
 
 /* ===================== */
@@ -403,20 +385,6 @@ input {
 }
 
 /* ===================== */
-/* FOOTER */
-/* ===================== */
-
-.turnOver {
-  text-align: right;
-
-  margin-top: 8px;
-
-  font-size: 10px;
-
-  font-style: italic;
-}
-
-/* ===================== */
 /* PRINT */
 /* ===================== */
 
@@ -425,6 +393,8 @@ input {
     background: white;
 
     padding: 0;
+    margin: 0;
+    width: 100%;
   }
 
   .sheet {
@@ -495,4 +465,113 @@ input {
   flex-direction: column;
   gap: 4px;
   margin-top: 8px;
+}
+.registrationContent {
+  padding-bottom: 100px;
+}
+
+.actionFooter {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  height: 80px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 20px;
+
+  background: #dcdcdc;
+  backdrop-filter: blur(16px);
+
+  border-top: 1px solid var(--primary-color);
+
+  z-index: 998;
+}
+
+.nextBtn {
+  width: 80%;
+
+  height: 52px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: var(--primary-color);
+
+  color: var(--off-white);
+
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+  padding: 16px;
+  margin: 16px;
+}
+
+.nextBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.submitBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.signatureErrorBanner {
+  margin-top: 10px;
+  margin-bottom: 16px;
+
+  padding: 12px 16px;
+
+  border-radius: 8px;
+
+  background: rgba(220, 53, 69, 0.12);
+  border: 1px solid rgba(220, 53, 69, 0.35);
+
+  color: #c62828;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+.signatureErrorFocus {
+  border: 2px solid #dc3545;
+  border-radius: 8px;
+  animation: signatureShake 0.4s ease;
+}
+
+@keyframes signatureShake {
+  0% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-4px);
+  }
+
+  50% {
+    transform: translateX(4px);
+  }
+
+  75% {
+    transform: translateX(-4px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (width >= 577px) {
+  .actionFooter {
+    justify-content: right;
+  }
+  .nextBtn {
+    width: auto;
+  }
 }

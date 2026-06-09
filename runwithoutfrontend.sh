@@ -1,1 +1,0 @@
-docker compose up backend nginx extract_info_service

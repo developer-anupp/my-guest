@@ -2,13 +2,14 @@ import { memo } from "react";
 
 import SignatureCanvas from "react-signature-canvas";
 
-function SignatureSection({ sigRef, onClearSignature }) {
+function SignatureSection({ signatureRef, onClearSignature }) {
   return (
     <div className="signatureRow">
       <div className="guestSignature">
         Guest's Signature :
         <SignatureCanvas
-          ref={sigRef}
+          ref={signatureRef}
+          penColor="blue"
           canvasProps={{
             className: "signatureCanvas",
           }}
@@ -25,6 +26,7 @@ function SignatureSection({ sigRef, onClearSignature }) {
       <div className="guestSignature">
         F.O.M. Signature :
         <SignatureCanvas
+          penColor="blue"
           canvasProps={{
             className: "signatureCanvas",
           }}

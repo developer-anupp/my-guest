@@ -51,7 +51,7 @@ PostgreSQL
 # Project Structure
 
 ```text
-guest-check-in/
+my-guest/
 
 ├── frontend/
 │   ├── src/
@@ -191,7 +191,7 @@ Password: phoenix@123
 Connect using psql:
 
 ```bash
-docker exec -it guest-check-in-postgres-1 psql -U phoenix -d phoenix
+docker exec -it my-guest-postgres-1 psql -U phoenix -d phoenix
 ```
 
 Useful commands:

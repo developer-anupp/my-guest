@@ -1,0 +1,449 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.dashboardPage {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 80px;
+
+  background: var(--off-white);
+}
+
+.dashboardCard {
+  width: calc(100% - 80px);
+  max-width: 1120px;
+  margin: 24px;
+  padding: 36px;
+  position: relative;
+  z-index: 2;
+  border-radius: 34px;
+
+  background: repeating-linear-gradient(
+    180deg,
+    var(--primary-color),
+    var(--off-white)
+  );
+  border: 1px solid var(--border-light);
+  backdrop-filter: blur(24px);
+  box-shadow: var(--shadow-lg);
+}
+
+.welcome {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.mini {
+  color: var(--secondary-color);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  margin-bottom: 10px;
+}
+
+.welcome h1 {
+  margin: 0;
+  color: var(--white);
+  font-size: 54px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.welcome p {
+  margin-top: 14px;
+  color: var(--secondary-color);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.tileGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.tile {
+  min-height: 245px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--secondary-light);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.35s ease;
+}
+
+.tile::before {
+  content: "";
+  position: absolute;
+  top: -90px;
+  right: -90px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: var(--glass-highlight);
+}
+
+.tile:hover {
+  transform: translateY(-8px) scale(1.03);
+  border-color: var(--primary-color);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+}
+
+.iconWrap {
+  width: 92px;
+  height: 92px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 24px;
+  border-radius: 28px;
+  background: var(--primary-gradient);
+  color: var(--secondary-dark);
+  box-shadow: 0 15px 35px rgba(212, 175, 55, 0.25);
+}
+.tileContent {
+  display: flex;
+  flex-direction: column;
+  width: 70%;
+}
+.tileTitle {
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  p {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+.tileSub {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.tileArrow {
+  position: absolute;
+  bottom: 18px;
+  color: var(--white);
+  opacity: 0.45;
+}
+
+.footerText {
+  margin: 12px 0;
+  text-align: center;
+  color: var(--primary-color);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+@media (577px <= width <= 1278px) {
+  .tileGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (width <= 576px) {
+  /* Your CSS rules for mobile screens go here */
+
+  .dashboardCard {
+    width: calc(100% - 30px);
+    margin: 15px;
+    padding: 24px;
+  }
+
+  .tileGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome h1 {
+    font-size: 34px;
+  }
+
+  .tile {
+    display: flex;
+    flex-direction: row;
+    min-height: 180px;
+  }
+  .tileSub {
+    /* width: 100%; */
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .iconWrap {
+    margin-left: 12px;
+    margin-bottom: 0;
+  }
+}
+.cameraModal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+.cameraActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.cameraBox {
+  width: 800px;
+  max-width: 90%;
+  background: var(--surface-glass);
+  border-radius: 24px;
+  padding: 24px;
+  position: relative;
+  backdrop-filter: blur(30px);
+  height: 100%;
+}
+
+.cameraBox video {
+  width: 100%;
+  border-radius: 16px;
+  height: 60%;
+}
+.cameraInstructions {
+  padding: 12px;
+  text-align: center;
+  font-size: 14px;
+  color: #4b5563;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 12px;
+}
+.closeBtn {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.cameraActions button {
+  margin-top: 18px;
+  width: 100%;
+  height: 54px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  color: white;
+}
+.captureBtn {
+  margin-top: 20px;
+  background: var(--primary-color);
+}
+.loadingOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loaderCard {
+  width: 280px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.loaderSpinner {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 18px auto;
+  border-radius: 50%;
+  border: 5px solid #d9d9d9;
+  border-top: 5px solid #6b3e26;
+  animation: spinLoader 0.8s linear infinite;
+  box-sizing: border-box;
+}
+
+.loaderText {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333333;
+}
+
+@keyframes spinLoader {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Uploaded Documents Section */
+
+.uploadedDocumentsSection {
+  margin-top: 30px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fafafa;
+}
+
+.uploadedDocumentsSection h3 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* Individual Document Row */
+
+.uploadedDocument {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 12px 16px;
+  margin-bottom: 10px;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.uploadedDocument strong {
+  font-size: 14px;
+  color: #111827;
+  word-break: break-word;
+}
+
+.uploadedDocument button {
+  border: none;
+  background: #ef4444;
+  color: white;
+
+  padding: 8px 14px;
+  border-radius: 6px;
+
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+
+  transition: background 0.2s ease;
+}
+
+.uploadedDocument button:hover {
+  background: #dc2626;
+}
+
+/* Continue Button */
+
+.continueBtn {
+  width: 100%;
+
+  margin-top: 20px;
+  padding: 14px 20px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #16a34a;
+  color: white;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.continueBtn:hover {
+  background: #15803d;
+}
+
+.continueBtn:active {
+  transform: scale(0.98);
+}
+
+.continueBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.documentInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.documentThumbnail {
+  width: 60px;
+  height: 40px;
+  object-fit: cover;
+
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+}
+
+.doneBtn {
+  background: #16a34a;
+  margin-top: 16px;
+}
+.dashboardHint {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--secondary-color);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.instructionHint {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--secondary-color);
+}
+.primaryGuest {
+  color: var(--primary-color);
+  font-size: 12px;
+  font-weight: 100;
+  font-style: italic;
+  padding-left: 4px;
+}

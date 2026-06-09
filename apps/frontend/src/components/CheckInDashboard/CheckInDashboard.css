@@ -17,10 +17,12 @@ body,
   width: 100vw;
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   position: relative;
   overflow: hidden;
+  padding-bottom: 80px;
 
   background: var(--off-white);
 }
@@ -28,8 +30,8 @@ body,
 .dashboardCard {
   width: calc(100% - 80px);
   max-width: 1120px;
-  margin: 40px;
-  padding: 50px;
+  margin: 24px;
+  padding: 36px;
   position: relative;
   z-index: 2;
   border-radius: 34px;
@@ -133,12 +135,18 @@ body,
   font-size: 22px;
   font-weight: 700;
   margin-bottom: 10px;
+  p {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 }
 
 .tileSub {
   color: var(--text-secondary);
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.2;
 }
 
 .tileArrow {
@@ -149,7 +157,7 @@ body,
 }
 
 .footerText {
-  margin-top: 42px;
+  margin: 12px 0;
   text-align: center;
   color: var(--primary-color);
   font-size: 12px;
@@ -203,7 +211,12 @@ body,
   align-items: center;
   z-index: 999;
 }
-
+.cameraActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
 .cameraBox {
   width: 800px;
   max-width: 90%;
@@ -212,13 +225,23 @@ body,
   padding: 24px;
   position: relative;
   backdrop-filter: blur(30px);
+  height: 100%;
 }
 
 .cameraBox video {
   width: 100%;
   border-radius: 16px;
+  height: 60%;
 }
-
+.cameraInstructions {
+  padding: 12px;
+  text-align: center;
+  font-size: 14px;
+  color: #4b5563;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 12px;
+}
 .closeBtn {
   position: absolute;
   right: 12px;
@@ -230,15 +253,19 @@ body,
   cursor: pointer;
 }
 
-.captureBtn {
-  margin-top: 20px;
+.cameraActions button {
+  margin-top: 18px;
   width: 100%;
   height: 54px;
   border: none;
   border-radius: 12px;
-  background: var(--primary-gradient);
   font-weight: 700;
   cursor: pointer;
+  color: white;
+}
+.captureBtn {
+  margin-top: 20px;
+  background: var(--primary-color);
 }
 .loadingOverlay {
   position: fixed;
@@ -287,4 +314,136 @@ body,
   100% {
     transform: rotate(360deg);
   }
+}
+
+/* Uploaded Documents Section */
+
+.uploadedDocumentsSection {
+  margin-top: 30px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fafafa;
+}
+
+.uploadedDocumentsSection h3 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* Individual Document Row */
+
+.uploadedDocument {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 12px 16px;
+  margin-bottom: 10px;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.uploadedDocument strong {
+  font-size: 14px;
+  color: #111827;
+  word-break: break-word;
+}
+
+.uploadedDocument button {
+  border: none;
+  background: #ef4444;
+  color: white;
+
+  padding: 8px 14px;
+  border-radius: 6px;
+
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+
+  transition: background 0.2s ease;
+}
+
+.uploadedDocument button:hover {
+  background: #dc2626;
+}
+
+/* Continue Button */
+
+.continueBtn {
+  width: 100%;
+
+  margin-top: 20px;
+  padding: 14px 20px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #16a34a;
+  color: white;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.continueBtn:hover {
+  background: #15803d;
+}
+
+.continueBtn:active {
+  transform: scale(0.98);
+}
+
+.continueBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.documentInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.documentThumbnail {
+  width: 60px;
+  height: 40px;
+  object-fit: cover;
+
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+}
+
+.doneBtn {
+  background: #16a34a;
+  margin-top: 16px;
+}
+.dashboardHint {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--secondary-color);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.instructionHint {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--secondary-color);
+}
+.primaryGuest {
+  color: var(--primary-color);
+  font-size: 12px;
+  font-weight: 100;
+  font-style: italic;
+  padding-left: 4px;
 }

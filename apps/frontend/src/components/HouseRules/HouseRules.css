@@ -1,0 +1,145 @@
+@page {
+  size: A4 landscape;
+  margin: 3mm 3mm;
+}
+
+.houseRulesPage {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  width: 100%;
+  padding-bottom: 80px;
+}
+
+.houseRulesSheet {
+  width: 100%;
+  max-width: 1100px;
+
+  background: white;
+  border: 1px solid #222;
+  padding: 24px;
+}
+
+.houseRulesHeader {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.houseRulesHeader h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.houseRulesHeader p {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.rulesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-left: 1px solid #000;
+  border-top: 1px solid #000;
+}
+
+.ruleCard {
+  border-right: 1px solid #000;
+  border-bottom: 1px solid #000;
+
+  padding: 10px 12px;
+}
+
+.ruleTitle {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.ruleContent {
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: justify;
+}
+
+/* Tablet */
+
+@media (max-width: 992px) {
+  .rulesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .houseRulesSheet {
+    padding: 16px;
+  }
+
+  .houseRulesHeader h1 {
+    font-size: 24px;
+  }
+
+  .rulesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ruleCard {
+    min-height: auto;
+  }
+
+  .ruleTitle {
+    font-size: 14px;
+  }
+
+  .ruleContent {
+    font-size: 13px;
+  }
+}
+
+/* Print */
+
+@media print {
+  .houseRulesPage {
+    padding: 0;
+    background: white;
+  }
+
+  .houseRulesSheet {
+    border: none;
+    max-width: 100%;
+  }
+  .rulesGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.agreeContainer {
+  margin: 12px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.agreeCheckbox {
+  display: flex;
+  align-items: center;
+
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+  gap: 12px;
+}
+
+.agreeCheckbox input {
+  margin-top: 3px;
+  width: 24px;
+  height: 24px;
+  accent-color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  border-radius: 4px;
+}

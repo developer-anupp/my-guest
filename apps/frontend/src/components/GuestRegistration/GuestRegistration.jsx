@@ -1,81 +1,44 @@
 import { useGuest } from "@src/context/GuestContext";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import "./GuestRegistration.css";
 import ForeignNationalSection from "./sections/ForeignNationalSection";
 import GuestInfoSection from "./sections/GuestInfoSection";
 import SignatureSection from "./sections/SignatureSection";
 import TermsSection from "./sections/TermsSection";
-
-const sampleData = {
-  name: "",
-  mobile: "",
-  email: "",
-  company: "",
-  designation: "",
-  nationality: "",
-  address: "",
-
-  arrivingFrom: "",
-  date: "",
-  time: "",
-
-  purpose: "",
-  departureDate: "",
-  proceedingTo: "",
-
-  bookedBy: "",
-  paymentDetails: "",
-
-  passportNumber: "",
-  passportPlace: "",
-  passportIssue: "",
-  passportExpiry: "",
-  arrivalIndia: "",
-  duration: "",
-
-  visaNumber: "",
-  visaPlace: "",
-  visaCountry: "",
-  issuingAuthority: "",
-  visaIssue: "",
-  visaExpiry: "",
-
-  certificateNumber: "",
-  certificatePlace: "",
-  certificateCountry: "",
-  certificateIssue: "",
-  certificateExpiry: "",
-  indiaAddress: "",
-
-  employedInIndia: "NO",
-};
+import { saveGuest } from "@src/api/guestApi";
+import { useNavigate } from "react-router-dom";
+import { CheckInStatus } from "@src/constants/checkInStatus";
+import { ROUTES } from "@src/constants/routes";
 
 export default function GuestRegistration() {
-  const { guestSession } = useGuest();
+  const { uploadedDocuments, updateGuestSession, guestSession, setWorkflow } =
+    useGuest();
+  const navigate = useNavigate();
+  // const extractedData = extractGuestDataFromDocuments(uploadedDocuments) || {};
+  const [form, setForm] = useState(guestSession.guest);
 
-  const extractedData = guestSession?.extractedData || {};
+  const signatureRef = useRef(null);
+  const signatureContainerRef = useRef(null);
+  const [signatureError, setSignatureError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const [form, setForm] = useState(sampleData);
+  // useEffect(() => {
+  //   setForm((prev) => ({
+  //     ...prev,
 
-  const sigRef = useRef(null);
+  //     name: extractedData.name || prev.name,
 
-  useEffect(() => {
-    setForm((prev) => ({
-      ...prev,
+  //     nationality: extractedData.nationality || prev.nationality,
 
-      name:
-        [extractedData.name, extractedData.surname].filter(Boolean).join(" ") ||
-        prev.name,
+  //     passportNumber: extractedData.passportNumber || prev.passportNumber,
 
-      nationality: extractedData.nationality || prev.nationality,
+  //     address: extractedData.address || prev.address,
 
-      passportNumber: extractedData.passportNumber || prev.passportNumber,
-
-      address: extractedData.address || prev.address,
-
-      mobile: extractedData.phone || prev.mobile,
-    }));
-  }, [extractedData]);
+  //     mobile: extractedData.phone || prev.mobile,
+  //     email: extractedData.email || prev.email,
+  //     signature: extractedData.signature || prev.signature,
+  //   }));
+  // }, [extractedData]);
 
   const onChange = (e) => {
     const { name, value } = e.target;
@@ -88,14 +51,79 @@ export default function GuestRegistration() {
   };
 
   const handleClearSignature = () => {
-    sigRef.current?.clear();
-
+    signatureRef.current?.clear();
+    setSignatureError("");
     setForm((prev) => ({
       ...prev,
       signature: "",
     }));
   };
 
+  const handleNext = async () => {
+    try {
+      if (signatureRef.current?.isEmpty()) {
+        setSignatureError("Guest signature is required for check-in.");
+        signatureContainerRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+        return;
+      }
+      setSignatureError("");
+      setLoading(true);
+
+      const signatureImage = signatureRef.current?.toDataURL("image/png");
+
+      const payload = {
+        ...form,
+        ...guestSession.extractedData,
+        capturedDocument: guestSession.capturedDocument,
+      };
+
+      const guestResponse = await saveGuest(payload);
+
+      // Step 2 - Save Check-In
+
+      const checkInPayload = {
+        guestId: guestResponse.guestId,
+
+        registrationForm: {
+          ...form,
+        },
+
+        signature: signatureImage,
+
+        status: CheckInStatus.CHECKED_IN,
+      };
+
+      const checkInResponse = {}; //await saveCheckIn(checkInPayload);
+
+      // Step 3 - Declaration Page
+      setWorkflow((prev) => ({
+        ...prev,
+        registrationCompleted: true,
+      }));
+      updateGuestSession({
+        guest: {
+          ...guestSession.guest,
+          ...form,
+          signature: signatureImage,
+        },
+      });
+
+      navigate(ROUTES.DECLARATION, {
+        state: {
+          guest: guestResponse,
+          checkIn: checkInResponse,
+        },
+      });
+    } catch (err) {
+      console.error(err);
+      alert(err.message || "Unable to save registration");
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <div className="sheet a4">
       {/* HEADER */}
@@ -144,10 +172,20 @@ export default function GuestRegistration() {
 
       <TermsSection />
 
-      <SignatureSection
-        sigRef={sigRef}
-        onClearSignature={handleClearSignature}
-      />
+      <div
+        ref={signatureContainerRef}
+        className={`signatureContainer ${
+          signatureError ? "signatureErrorFocus" : ""
+        }`}
+      >
+        <SignatureSection
+          signatureRef={signatureRef}
+          onClearSignature={handleClearSignature}
+        />
+      </div>
+      {signatureError && (
+        <div className="signatureErrorBanner">{signatureError}</div>
+      )}
 
       <table className="bottomTable">
         <tbody>
@@ -191,7 +229,16 @@ export default function GuestRegistration() {
         </tbody>
       </table>
 
-      <div className="turnOver">Please Turn Over</div>
+      <div className="actionFooter">
+        <button
+          type="button"
+          className="nextBtn"
+          onClick={handleNext}
+          disabled={loading}
+        >
+          {loading ? "Saving..." : "Continue to Declaration"}
+        </button>
+      </div>
     </div>
   );
 }

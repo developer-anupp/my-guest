@@ -13,7 +13,7 @@ guest_routes = Blueprint("guest_routes", __name__)
 def register_guest():
 
     payload = request.get_json()
-
+    print("Payload received in route:", payload)
     result = save_guest(payload)
 
     return jsonify(result)

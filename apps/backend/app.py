@@ -4,16 +4,16 @@ from flask_cors import CORS
 
 from routes.extraction_routes import extraction_routes
 from routes.guest_routes import guest_routes
+from routes.checkin_routes import checkin_routes
 
 app = Flask(__name__)
-
 
 CORS(app, resources={r"/*": {"origins": "*"}})
 
 
 app.register_blueprint(extraction_routes)
-
 app.register_blueprint(guest_routes)
+app.register_blueprint(checkin_routes)
 
 
 @app.route("/")

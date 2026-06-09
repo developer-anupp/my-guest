@@ -3,13 +3,10 @@ from providers.gemini_provider import extract_using_gemini
 from normalizers.guest_normalizer import normalize_guest_data
 
 
-async def extract_document_info(document: str):
+async def extract_document_info(documents: list[str]):
 
-    raw_response = await extract_using_gemini(document)
+    raw_response = await extract_using_gemini(documents)
 
     print("Raw response from Gemini:")
     print(raw_response)
-    normalized_response = normalize_guest_data(raw_response)
-    print("Normalized response:")
-    print(normalized_response)
-    return normalized_response
+    return raw_response
