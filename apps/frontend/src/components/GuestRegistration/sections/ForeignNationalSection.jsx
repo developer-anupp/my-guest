@@ -1,6 +1,6 @@
 import Input from "@components/common/Input/Input";
 
-export default function ForeignNationalSection({ form, onChange }) {
+export default function ForeignNationalSection({ form, onChange, readOnly }) {
   return (
     <>
       <div className="foreignHeader">FOR FOREIGN NATIONALS ONLY</div>
@@ -15,6 +15,7 @@ export default function ForeignNationalSection({ form, onChange }) {
               name="passportNumber"
               value={form.passportNumber}
               onChange={onChange}
+              readOnly={readOnly}
             />
           </label>
 
@@ -24,6 +25,7 @@ export default function ForeignNationalSection({ form, onChange }) {
               name="passportPlace"
               value={form.passportPlace}
               onChange={onChange}
+              readOnly={readOnly}
             />
           </label>
 
@@ -33,6 +35,7 @@ export default function ForeignNationalSection({ form, onChange }) {
               name="passportIssue"
               value={form.passportIssue}
               onChange={onChange}
+              readOnly={readOnly}
             />
           </label>
 
@@ -42,6 +45,7 @@ export default function ForeignNationalSection({ form, onChange }) {
               name="passportExpiry"
               value={form.passportExpiry}
               onChange={onChange}
+              readOnly={readOnly}
             />
           </label>
 
@@ -51,12 +55,18 @@ export default function ForeignNationalSection({ form, onChange }) {
               name="arrivalIndia"
               value={form.arrivalIndia}
               onChange={onChange}
+              readOnly={readOnly}
             />
           </label>
 
           <label>
             DURATION OF STAY
-            <Input name="duration" value={form.duration} onChange={onChange} />
+            <Input
+              name="duration"
+              value={form.duration}
+              onChange={onChange}
+              readOnly={readOnly}
+            />
           </label>
 
           <div className="yesNo">
@@ -95,6 +105,7 @@ export default function ForeignNationalSection({ form, onChange }) {
               name="visaNumber"
               value={form.visaNumber}
               onChange={onChange}
+              readOnly={readOnly}
             />
           </label>
 
@@ -104,12 +115,14 @@ export default function ForeignNationalSection({ form, onChange }) {
               name="visaPlace"
               value={form.visaPlace}
               onChange={onChange}
+              readOnly={readOnly}
             />
             COUNTRY :
             <Input
               name="visaCountry"
               value={form.visaCountry}
               onChange={onChange}
+              readOnly={readOnly}
             />
           </label>
 
@@ -119,6 +132,7 @@ export default function ForeignNationalSection({ form, onChange }) {
               name="issuingAuthority"
               value={form.issuingAuthority}
               onChange={onChange}
+              readOnly={readOnly}
             />
           </label>
 
@@ -128,6 +142,7 @@ export default function ForeignNationalSection({ form, onChange }) {
               name="visaIssue"
               value={form.visaIssue}
               onChange={onChange}
+              readOnly={readOnly}
             />
           </label>
 
@@ -137,6 +152,7 @@ export default function ForeignNationalSection({ form, onChange }) {
               name="visaExpiry"
               value={form.visaExpiry}
               onChange={onChange}
+              readOnly={readOnly}
             />
           </label>
 
@@ -148,6 +164,7 @@ export default function ForeignNationalSection({ form, onChange }) {
               name="certificateNumber"
               value={form.certificateNumber}
               onChange={onChange}
+              readOnly={readOnly}
             />
           </label>
 
@@ -157,12 +174,14 @@ export default function ForeignNationalSection({ form, onChange }) {
               name="certificatePlace"
               value={form.certificatePlace}
               onChange={onChange}
+              readOnly={readOnly}
             />
             COUNTRY :
             <Input
               name="certificateCountry"
               value={form.certificateCountry}
               onChange={onChange}
+              readOnly={readOnly}
             />
           </label>
 
@@ -172,6 +191,7 @@ export default function ForeignNationalSection({ form, onChange }) {
               name="certificateIssue"
               value={form.certificateIssue}
               onChange={onChange}
+              readOnly={readOnly}
             />
           </label>
 
@@ -181,6 +201,7 @@ export default function ForeignNationalSection({ form, onChange }) {
               name="certificateExpiry"
               value={form.certificateExpiry}
               onChange={onChange}
+              readOnly={readOnly}
             />
           </label>
 
@@ -190,6 +211,7 @@ export default function ForeignNationalSection({ form, onChange }) {
               name="indiaAddress"
               value={form.indiaAddress}
               onChange={onChange}
+              readOnly={readOnly}
             />
           </label>
         </div>

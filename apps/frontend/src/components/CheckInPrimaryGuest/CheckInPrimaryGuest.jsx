@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-import { Camera, Upload } from "lucide-react";
+import { Camera, Upload, ClipboardPen } from "lucide-react";
 
 import { useGuest } from "@src/context/GuestContext";
 import { useState } from "react";
@@ -48,11 +48,15 @@ export default function CheckInPrimaryGuest() {
     }
   };
 
+  const continueToManualRegistration = () => {
+    navigate(ROUTES.GUEST_REGISTRATION);
+  };
+
   const dashboardTiles = [
     {
       title: (
         <p>
-          Capture ID <span className="primaryGuest">{` (Primary Guest)`}</span>
+          Scan ID <span className="primaryGuest">{` (Primary Guest)`}</span>
         </p>
       ),
       subtitle: "Take one or more photos of the identification documents.",
@@ -66,8 +70,24 @@ export default function CheckInPrimaryGuest() {
           Upload ID <span className="primaryGuest">{` (Primary Guest)`}</span>
         </p>
       ),
-      subtitle: "Upload one or more document images or PDF files.",
+      subtitle: "Upload one or more document (images or PDF files).",
       icon: <Upload size={42} />,
+    },
+    {
+      title: (
+        <p>
+          Manual Registration{" "}
+          <span className="primaryGuest">{" (Primary Guest)"}</span>
+        </p>
+      ),
+
+      subtitle:
+        "Enter guest details manually without capturing identification documents.",
+
+      icon: <ClipboardPen size={42} />,
+
+      documentSource: "MANUAL",
+      action: continueToManualRegistration,
     },
   ];
 
@@ -96,6 +116,7 @@ export default function CheckInPrimaryGuest() {
         instructionHint={
           "Additional guest documents can be added later during check-in."
         }
+        title={"Primary Guest Check-in"}
       />
       <div className="actionFooter">
         <button

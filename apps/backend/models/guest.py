@@ -1,4 +1,11 @@
-from sqlalchemy import Column, String, Boolean, Text, Date
+from sqlalchemy import (
+    Column,
+    String,
+    Boolean,
+    Text,
+    Date,
+)
+
 from sqlalchemy.dialects.postgresql import UUID
 
 from db.database import Base
@@ -16,27 +23,51 @@ class Guest(Base):
         default=uuid.uuid4,
     )
 
-    name = Column(String(200), nullable=False)
+    # ------------------------------------------------------------------
+    # Personal Information
+    # ------------------------------------------------------------------
 
-    mobile = Column(String(20))
+    name = Column(
+        String(200),
+        nullable=False,
+    )
 
-    email = Column(String(200))
+    mobile = Column(
+        String(20),
+        nullable=True,
+    )
 
-    date_of_birth = Column(Date)
+    email = Column(
+        String(200),
+        nullable=True,
+    )
 
-    gender = Column(String(20))
+    date_of_birth = Column(
+        Date,
+        nullable=True,
+    )
 
-    nationality = Column(String(100))
+    gender = Column(
+        String(20),
+        nullable=True,
+    )
 
-    address = Column(Text)
+    nationality = Column(
+        String(100),
+        nullable=True,
+    )
 
-    document_type = Column(String(50))
+    address = Column(
+        Text,
+        nullable=True,
+    )
 
-    document_number = Column(String(100))
-
-    document_path = Column(Text)
+    # ------------------------------------------------------------------
+    # Flags
+    # ------------------------------------------------------------------
 
     is_foreign_national = Column(
         Boolean,
+        nullable=False,
         default=False,
     )

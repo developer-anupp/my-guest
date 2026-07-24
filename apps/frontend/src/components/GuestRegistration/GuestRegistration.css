@@ -23,9 +23,10 @@ body {
 
 #root {
   overflow-x: auto;
+}
+.guestRegistrationPage {
   padding-bottom: 80px;
 }
-
 /* ===================== */
 /* HEADER */
 /* ===================== */
@@ -382,6 +383,7 @@ input {
 
 .bottomTable input {
   font-weight: 400;
+  text-align: center;
 }
 
 /* ===================== */
@@ -574,4 +576,18 @@ input {
   .nextBtn {
     width: auto;
   }
+}
+
+.paymentMode {
+  margin-top: 14px;
+  align-items: center;
+  gap: 18px;
+  font-size: 11px;
+}
+
+.paymentMode label {
+  display: flex;
+  gap: 4px;
+  justify-content: left;
+  align-items: center;
 }

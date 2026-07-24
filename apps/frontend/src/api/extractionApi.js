@@ -1,25 +1,21 @@
-// const API_BASE_URL = "http://localhost:5001"; // Update with your backend URL
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
 
 export async function extractDocumentInfo(documents) {
-  try {
-    console.log("Extracting document info from...", documents);
-    const response = await fetch(`/api/extract`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        documents,
-      }),
-    });
+  const response = await fetch(`${API_BASE_URL}/extract`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      documents,
+    }),
+  });
 
-    if (!response.ok) {
-      throw new Error("Extraction failed :", response);
-    }
+  const data = await response.json();
 
-    return await response.json();
-  } catch (err) {
-    console.log("Extraction Error:" + err);
-    throw err;
+  if (!response.ok) {
+    throw new Error(data.message || "Document extraction failed.");
   }
+
+  return data;
 }

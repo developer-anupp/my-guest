@@ -1,0 +1,103 @@
+.phoenixBadge {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-weight: var(--font-semibold);
+
+  white-space: nowrap;
+
+  transition: var(--transition-fast);
+}
+
+/* ------------------------------------------------ */
+/* Sizes                                             */
+/* ------------------------------------------------ */
+
+.phoenixBadge.small {
+  min-width: 20px;
+
+  height: 20px;
+
+  padding: 0 6px;
+
+  font-size: var(--font-size-xs);
+}
+
+.phoenixBadge.medium {
+  min-width: 24px;
+
+  height: 24px;
+
+  padding: 0 8px;
+
+  font-size: var(--font-size-sm);
+}
+
+.phoenixBadge.large {
+  min-width: 30px;
+
+  height: 30px;
+
+  padding: 0 10px;
+
+  font-size: var(--font-size-md);
+}
+
+/* ------------------------------------------------ */
+/* Shape                                             */
+/* ------------------------------------------------ */
+
+.phoenixBadge.rounded {
+  border-radius: 999px;
+}
+
+/* ------------------------------------------------ */
+/* Variants                                          */
+/* ------------------------------------------------ */
+
+.phoenixBadge.primary {
+  background: var(--brand-gold);
+
+  color: var(--workspace-text);
+}
+
+.phoenixBadge.secondary {
+  background: var(--brand-brown);
+
+  color: white;
+}
+
+.phoenixBadge.success {
+  background: var(--status-success-bg);
+
+  color: var(--status-success-text);
+}
+
+.phoenixBadge.warning {
+  background: var(--status-warning-bg);
+
+  color: var(--status-warning-text);
+}
+
+.phoenixBadge.danger {
+  background: var(--status-danger-bg);
+
+  color: var(--status-danger-text);
+}
+
+.phoenixBadge.info {
+  background: var(--status-info-bg);
+
+  color: var(--status-info-text);
+}
+
+.phoenixBadge.outline {
+  background: transparent;
+
+  border: 1px solid var(--workspace-border);
+
+  color: var(--workspace-text);
+}

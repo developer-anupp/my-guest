@@ -1,0 +1,59 @@
+.dashboardSearch {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 14px 18px;
+
+  background: #fff;
+
+  border: 2px solid #e9dfd4;
+
+  border-radius: 16px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  transition: 0.2s;
+}
+
+.dashboardSearch:focus-within {
+  border-color: var(--brand-gold);
+
+  box-shadow: 0 0 0 4px rgba(193, 155, 89, 0.12);
+}
+
+.searchIcon {
+  font-size: 22px;
+}
+
+.dashboardSearch input {
+  flex: 1;
+
+  border: none;
+
+  outline: none;
+
+  font-size: 16px;
+
+  background: transparent;
+}
+
+.dashboardSearch input::placeholder {
+  color: #999;
+}
+
+.shortcut {
+  padding: 4px 10px;
+
+  border-radius: 8px;
+
+  background: #f5f2ed;
+
+  color: #888;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}

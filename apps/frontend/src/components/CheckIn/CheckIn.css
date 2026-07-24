@@ -8,7 +8,6 @@ body,
   width: 100%;
   min-height: 100%;
   margin: 0;
-  padding: 0;
   overflow-x: hidden;
   font-family: Inter, Arial, sans-serif;
 }
@@ -168,6 +167,9 @@ body,
   .tileGrid {
     grid-template-columns: 1fr 1fr;
   }
+  .documentInfo {
+    align-items: center;
+  }
 }
 
 @media (width <= 576px) {
@@ -200,6 +202,10 @@ body,
   .iconWrap {
     margin-left: 12px;
     margin-bottom: 0;
+  }
+  .documentInfo {
+    align-items: start;
+    flex-direction: column;
   }
 }
 .cameraModal {
@@ -409,13 +415,13 @@ body,
 }
 .documentInfo {
   display: flex;
-  align-items: center;
   gap: 12px;
+  width: 80%;
 }
 
 .documentThumbnail {
-  width: 60px;
-  height: 40px;
+  width: 160px;
+  height: 140px;
   object-fit: cover;
 
   border-radius: 6px;

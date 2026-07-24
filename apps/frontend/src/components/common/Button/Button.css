@@ -1,0 +1,149 @@
+.phoenixButton {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: var(--space-2);
+
+  border: none;
+
+  cursor: pointer;
+
+  border-radius: var(--radius-md);
+
+  font-weight: var(--font-semibold);
+
+  transition: var(--transition-normal);
+
+  white-space: nowrap;
+}
+
+/* -------------------------------- */
+/* Sizes */
+/* -------------------------------- */
+
+.phoenixButton.small {
+  height: 32px;
+
+  padding: 0 var(--space-3);
+
+  font-size: var(--font-size-sm);
+}
+
+.phoenixButton.medium {
+  height: 40px;
+
+  padding: 0 var(--space-5);
+
+  font-size: var(--font-size-md);
+}
+
+.phoenixButton.large {
+  height: 48px;
+
+  padding: 0 var(--space-6);
+
+  font-size: var(--font-size-lg);
+}
+
+/* -------------------------------- */
+/* Variants */
+/* -------------------------------- */
+
+.phoenixButton.primary {
+  background: var(--primary-gradient);
+
+  color: white;
+}
+
+.phoenixButton.primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.phoenixButton.secondary {
+  background: white;
+
+  color: var(--workspace-text);
+
+  border: 1px solid var(--workspace-border);
+}
+
+.phoenixButton.secondary:hover:not(:disabled) {
+  background: var(--workspace-bg-secondary);
+}
+
+.phoenixButton.success {
+  background: var(--success);
+
+  color: white;
+}
+
+.phoenixButton.warning {
+  background: var(--warning);
+
+  color: white;
+}
+
+.phoenixButton.danger {
+  background: var(--danger);
+
+  color: white;
+}
+
+.phoenixButton.link {
+  background: transparent;
+
+  color: var(--brand-brown);
+
+  padding: 0;
+}
+
+/* -------------------------------- */
+/* Disabled */
+/* -------------------------------- */
+
+.phoenixButton:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+/* -------------------------------- */
+/* Full Width */
+/* -------------------------------- */
+
+.phoenixButton.fullWidth {
+  width: 100%;
+}
+
+/* -------------------------------- */
+/* Spinner */
+/* -------------------------------- */
+
+.phoenixButtonSpinner {
+  width: 16px;
+
+  height: 16px;
+
+  border-radius: 50%;
+
+  border: 2px solid rgba(255, 255, 255, 0.4);
+
+  border-top-color: white;
+
+  animation: phoenixSpin 0.8s linear infinite;
+}
+
+@keyframes phoenixSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.phoenixButtonIcon {
+  display: flex;
+
+  align-items: center;
+}

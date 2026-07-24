@@ -2,7 +2,7 @@ from flask import Blueprint
 from flask import request
 from flask import jsonify
 
-from services.extraction_service import extract_document
+from apps.backend.services.common.extraction_service import extract_document
 
 extraction_routes = Blueprint("extraction_routes", __name__)
 

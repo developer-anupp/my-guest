@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify
-from services.health_service import get_system_health
+from apps.backend.services.common.health_service import get_system_health
 
 bp = Blueprint("health", __name__, url_prefix="/api")
 

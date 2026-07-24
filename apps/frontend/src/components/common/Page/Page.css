@@ -1,0 +1,49 @@
+.phoenixPage {
+  background: var(--workspace-bg);
+
+  min-height: 100vh;
+
+  padding: var(--space-6);
+}
+
+.phoenixPageHeader {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  margin-bottom: var(--space-6);
+}
+
+.phoenixPageTitle {
+  margin: 0;
+
+  color: var(--workspace-text);
+
+  font-size: var(--font-size-xxl);
+
+  font-weight: var(--font-bold);
+}
+
+.phoenixPageSubtitle {
+  margin-top: var(--space-2);
+
+  color: var(--workspace-text-secondary);
+
+  font-size: var(--font-size-sm);
+}
+
+.phoenixPageActions {
+  display: flex;
+
+  gap: var(--space-3);
+}
+
+.phoenixPageContent {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: var(--space-5);
+}

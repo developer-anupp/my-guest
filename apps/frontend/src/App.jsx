@@ -1,5 +1,5 @@
 import "./App.css";
-import "@src/styles/theme.css";
+import "@src/styles/index.css";
 import AppRoutes from "./routes/AppRoutes";
 
 export default function App() {

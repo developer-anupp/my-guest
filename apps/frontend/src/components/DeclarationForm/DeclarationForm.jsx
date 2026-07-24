@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import SignatureCanvas from "react-signature-canvas";
-import { getTodayDate } from "@src/utils/dateUtils";
+import { getTodayDate } from "@src/utils/dateTimeUtils";
 import { useGuest } from "@src/context/GuestContext";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";

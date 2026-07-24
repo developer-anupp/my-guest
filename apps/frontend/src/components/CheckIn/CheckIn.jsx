@@ -8,6 +8,7 @@ export default function CheckIn({
   tiles,
   dashboardHint,
   instructionHint,
+  title,
 }) {
   return (
     <div className="dashboardPage">
@@ -15,7 +16,7 @@ export default function CheckIn({
         <div className="welcome">
           <div className="mini">PHOENIX HOLIDAYS</div>
 
-          <h1>Guest Check-In</h1>
+          <h1>{title}</h1>
           <p className="dashboardHint">{dashboardHint}</p>
         </div>
 

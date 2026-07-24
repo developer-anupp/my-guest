@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import PdfPreview from "@src/components/PdfPReview/PdfPreview";
 
 export default function CaptureDocument({
   tiles,
@@ -119,6 +120,7 @@ export default function CaptureDocument({
       context.drawImage(video, 0, 0);
 
       const document = canvas.toDataURL("image/jpeg", 0.95);
+      const captureNumber = captureCount + 1;
       addDocument({
         id: crypto.randomUUID(),
         name: `Capture ${captureNumber}`,
@@ -126,7 +128,7 @@ export default function CaptureDocument({
         sourceType: "camera",
         document,
       });
-      const captureNumber = captureCount + 1;
+
       setCaptureCount(captureNumber);
 
       console.log("Document added successfully");
@@ -145,7 +147,11 @@ export default function CaptureDocument({
             key={index}
             className="tile"
             onClick={
-              tile.documentSource === "CAMERA" ? handleCapture : openUpload
+              tile.documentSource === "CAMERA"
+                ? handleCapture
+                : tile.documentSource === "MANUAL"
+                  ? tile.action
+                  : openUpload
             }
           >
             <div className="iconWrap">{tile.icon}</div>
@@ -167,7 +173,12 @@ export default function CaptureDocument({
           {documents.map((doc) => (
             <div key={doc.id} className="uploadedDocument">
               <div className="documentInfo">
-                {doc.document && (
+                {doc.document && doc.type === "application/pdf" ? (
+                  <PdfPreview
+                    className={"documentThumbnail"}
+                    base64Data={doc.document}
+                  />
+                ) : (
                   <img
                     src={doc.document}
                     alt={doc.name}
@@ -175,7 +186,7 @@ export default function CaptureDocument({
                   />
                 )}
 
-                <div>
+                <div className="fileName">
                   <strong>{doc.name}</strong>
                 </div>
               </div>

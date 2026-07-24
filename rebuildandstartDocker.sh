@@ -1,1 +1,1 @@
-docker compose down && docker compose build && docker compose up -d
+docker compose down && docker compose build && docker compose up -d && docker compose exec backend python apps/backend/scripts/seed_demo_data.py

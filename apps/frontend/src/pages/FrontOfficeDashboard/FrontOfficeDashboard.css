@@ -1,0 +1,39 @@
+.dashboardLayout {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) 360px;
+
+  gap: 24px;
+
+  align-items: stretch;
+
+  transition: grid-template-columns 0.28s ease;
+
+  min-height: calc(100vh - 170px);
+}
+
+.dashboardLayout.workspaceClosed {
+  grid-template-columns: minmax(0, 1fr) 56px;
+}
+
+.dashboardMain {
+  min-width: 0;
+
+  min-height: 0;
+}
+
+.dashboardSide {
+  position: relative;
+
+  min-width: 0;
+
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+@media (max-width: 1200px) {
+  .dashboardLayout {
+    grid-template-columns: 1fr;
+  }
+}

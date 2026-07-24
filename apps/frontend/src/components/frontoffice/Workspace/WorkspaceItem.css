@@ -1,0 +1,65 @@
+.workspaceItem {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: var(--space-5);
+
+  border-bottom: 1px solid var(--workspace-divider);
+}
+
+.workspaceItem:last-child {
+  border-bottom: none;
+}
+
+.workspaceItemContent {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: var(--space-1);
+}
+
+.workspaceItemLine {
+  display: flex;
+
+  align-items: center;
+
+  gap: var(--space-2);
+}
+
+.workspaceItemLine .line-title {
+  font-size: var(--font-size-md);
+
+  font-weight: var(--font-bold);
+
+  color: var(--workspace-text);
+}
+
+.workspaceItemLine .line-subtitle {
+  font-size: var(--font-size-sm);
+
+  color: var(--workspace-text-secondary);
+}
+
+.workspaceItemLine .line-caption {
+  font-size: var(--font-size-xs);
+
+  color: var(--workspace-text-light);
+}
+
+.workspaceItemIcon {
+  width: 18px;
+
+  display: flex;
+
+  justify-content: center;
+}
+
+.workspaceItemActions {
+  display: flex;
+
+  gap: var(--space-2);
+}

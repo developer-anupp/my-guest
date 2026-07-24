@@ -1,0 +1,74 @@
+.roomDetailsEmpty {
+  padding: 48px 24px;
+  text-align: center;
+  color: #777;
+}
+
+.roomDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.roomDetailsSection h3 {
+  margin-bottom: 12px;
+}
+
+.documentGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.documentTile {
+  width: 120px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.documentTile img {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+.roomQuickActions {
+  display: flex;
+
+  gap: 12px;
+
+  margin-top: 24px;
+
+  flex-wrap: wrap;
+}
+
+.primaryAction {
+  flex: 1;
+
+  padding: 12px 20px;
+
+  background: #c9a227;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  font-weight: 600;
+}
+
+.secondaryAction {
+  padding: 12px 18px;
+
+  border: 1px solid #ddd;
+
+  border-radius: 8px;
+
+  background: white;
+
+  cursor: pointer;
+}

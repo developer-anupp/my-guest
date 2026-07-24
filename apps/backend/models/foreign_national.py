@@ -1,6 +1,7 @@
-from sqlalchemy import Column, String, Date, Boolean, Text
-from sqlalchemy.dialects.postgresql import UUID
 from db.database import Base
+
+from sqlalchemy import Column, String, Boolean, Text, ForeignKey
+from sqlalchemy.dialects.postgresql import UUID
 
 import uuid
 
@@ -10,7 +11,11 @@ class ForeignNationalDetail(Base):
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
 
-    guest_id = Column(UUID(as_uuid=True), nullable=False)
+    guest_id = Column(
+        UUID(as_uuid=True),
+        ForeignKey("guests.id"),
+        nullable=False,
+    )
 
     passport_number = Column(String(100))
 

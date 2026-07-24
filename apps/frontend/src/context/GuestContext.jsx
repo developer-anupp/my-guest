@@ -2,36 +2,60 @@ import { createContext, useContext, useState } from "react";
 
 const GuestContext = createContext();
 
+// const initialState = {
+//   sourceType: "",
+
+//   bookingId: "",
+
+//   phoneNumber: "",
+
+//   extractedData: {},
+//   registrationEditMode: false,
+
+//   guest: {
+//     name: "",
+//     gender: "",
+//     dateOfBirth: "",
+//     nationality: "",
+//     address: "",
+//     email: "",
+//     mobile: "",
+//     documentType: "",
+//     documentNumber: "",
+//     isForeignNational: "",
+//   },
+
+//   signature: "",
+
+//   verification: {
+//     otpSent: false,
+//     otpVerified: false,
+//   },
+
+//   checkIn: {
+//     status: "",
+//     timestamp: "",
+//   },
+
+//   primaryIDDocuments: [],
+//   additionalIDDocuments: [],
+//   workflowStatus: null,
+// };
+
 const initialState = {
-  sourceType: "",
+  guest: {},
 
-  bookingId: "",
+  registrationForm: {},
 
-  phoneNumber: "",
+  documents: [],
 
   extractedData: {},
 
-  guest: {
-    name: "",
-    gender: "",
-    dob: "",
-    nationality: "",
-    address: "",
-    email: "",
-    mobile: "",
-  },
+  capturedDocument: null,
 
-  signature: "",
+  workflowStatus: null,
 
-  verification: {
-    otpSent: false,
-    otpVerified: false,
-  },
-
-  checkIn: {
-    status: "",
-    timestamp: "",
-  },
+  editMode: false,
 
   primaryIDDocuments: [],
   additionalIDDocuments: [],

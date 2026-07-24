@@ -184,7 +184,7 @@ export default function CheckInDashboard() {
     {
       title: (
         <p>
-          Capture ID <span className="primaryGuest">{` (Primary Guest)`}</span>
+          Scan ID <span className="primaryGuest">{` (Primary Guest)`}</span>
         </p>
       ),
       subtitle: "Take one or more photos of the identification documents.",
@@ -198,7 +198,7 @@ export default function CheckInDashboard() {
           Upload ID <span className="primaryGuest">{` (Primary Guest)`}</span>
         </p>
       ),
-      subtitle: "Upload one or more document images or PDF files.",
+      subtitle: "Upload one or more document (images or PDF files).",
       icon: <Upload size={42} />,
       action: openUpload,
     },

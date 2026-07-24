@@ -27,8 +27,8 @@ export default function CheckInAdditionalGuest() {
     {
       title: (
         <p>
-          Capture ID{" "}
-          <span className="primaryGuest">{` (Additional Guest)`}</span>
+          Scan ID{" "}
+          <span className="primaryGuest">{` (Accompanying Guest)`}</span>
         </p>
       ),
       subtitle: "Take one or more photos of the identification documents.",
@@ -40,10 +40,10 @@ export default function CheckInAdditionalGuest() {
       title: (
         <p>
           Upload ID{" "}
-          <span className="primaryGuest">{` (Additional Guest)`}</span>
+          <span className="primaryGuest">{` (Accompanying Guest)`}</span>
         </p>
       ),
-      subtitle: "Upload one or more document images or PDF files.",
+      subtitle: "Upload one or more document (images/PDF files).",
       icon: <Upload size={42} />,
     },
   ];
@@ -66,9 +66,10 @@ export default function CheckInAdditionalGuest() {
         addDocument={addAdditionalIDDocument}
         removeDocument={removeAdditionalIDDocument}
         dashboardHint={
-          "If you have accompanying guests, you may upload their ID documents now."
+          "If you have accompanying guests, you may upload their ID documents now or continue to complete check-in."
         }
         instructionHint={""}
+        title={"Traveling with family/friends ?"}
       />
       <div className="actionFooter">
         <button type="button" className="nextBtn" onClick={continueToCheckIn}>

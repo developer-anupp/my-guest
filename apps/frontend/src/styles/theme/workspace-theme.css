@@ -1,0 +1,89 @@
+:root {
+  /* ==========================================================
+       WORKSPACE BACKGROUND
+       ========================================================== */
+
+  --workspace-bg: #f6f2ec;
+
+  --workspace-bg-secondary: #efe8df;
+
+  /* ==========================================================
+       SURFACES
+       ========================================================== */
+
+  --workspace-card: #ffffff;
+
+  --workspace-card-hover: #fcfbf9;
+
+  --workspace-sidebar: var(--brand-brown-dark);
+
+  --workspace-header: #ffffff;
+
+  /* ==========================================================
+       TEXT
+       ========================================================== */
+
+  --workspace-text: #2b1c12;
+
+  --workspace-text-secondary: #6d6258;
+
+  --workspace-text-light: #9b8e82;
+
+  --workspace-text-inverse: #ffffff;
+
+  /* ==========================================================
+       BORDERS
+       ========================================================== */
+
+  --workspace-border: #e5ddd2;
+
+  --workspace-divider: #eee8e0;
+
+  /* ==========================================================
+       BUTTONS
+       ========================================================== */
+
+  --workspace-button-primary: var(--brand-gold);
+
+  --workspace-button-primary-hover: var(--brand-gold-dark);
+
+  --workspace-button-secondary: #ffffff;
+
+  --workspace-button-secondary-hover: #f8f6f2;
+
+  /* ==========================================================
+       STATUS
+       ========================================================== */
+
+  --status-success-bg: #e8f5e9;
+  --status-success-text: #2e7d32;
+
+  --status-warning-bg: #fff8e1;
+  --status-warning-text: #f9a825;
+
+  --status-danger-bg: #ffebee;
+  --status-danger-text: #c62828;
+
+  --status-info-bg: #e3f2fd;
+  --status-info-text: #1565c0;
+
+  /* ==========================================================
+       ROOM STATUS
+       ========================================================== */
+
+  --room-occupied: var(--brand-brown);
+
+  --room-available: #2e7d32;
+
+  --room-dirty: #c62828;
+
+  --room-out-of-order: #616161;
+
+  /* ==========================================================
+       SHADOWS
+       ========================================================== */
+
+  --workspace-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  --workspace-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.12);
+}

@@ -1,0 +1,63 @@
+.phoenixCard {
+  background: var(--workspace-card);
+
+  border: 1px solid var(--workspace-border);
+
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--workspace-shadow);
+
+  overflow: hidden;
+
+  transition: var(--transition-normal);
+}
+
+.phoenixCard:hover {
+  box-shadow: var(--workspace-shadow-hover);
+}
+
+.phoenixCardHeader {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: var(--space-5);
+
+  border-bottom: 1px solid var(--workspace-divider);
+}
+
+.phoenixCardTitle {
+  font-size: var(--font-size-lg);
+
+  font-weight: var(--font-bold);
+
+  color: var(--workspace-text);
+}
+
+.phoenixCardSubtitle {
+  margin-top: 2px;
+
+  font-size: var(--font-size-sm);
+
+  color: var(--workspace-text-secondary);
+}
+
+.phoenixCardBody {
+  padding: var(--space-5);
+}
+
+.phoenixCardFooter {
+  padding: var(--space-5);
+
+  border-top: 1px solid var(--workspace-divider);
+
+  background: var(--workspace-bg-secondary);
+}
+
+.phoenixCardHeaderActions {
+  display: flex;
+
+  gap: var(--space-2);
+}

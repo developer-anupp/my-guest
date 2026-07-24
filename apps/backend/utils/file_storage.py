@@ -1,46 +1,142 @@
 import os
-import uuid
 import base64
 
-from constants.uploads import SIGNATURE_UPLOAD_DIR
+from constants.uploads import (
+    REGISTRATION_UPLOAD_DIR,
+    GUEST_UPLOAD_DIR,
+)
 
-UPLOAD_ROOT = "uploads"
+
+# ---------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------
+
+def _ensure_directory(path):
+
+    os.makedirs(path, exist_ok=True)
 
 
-def save_base64_file(base64_data, upload_path, extension="png"):
-    """
-    Saves a base64 encoded file and returns relative file path.
+def _extract_file_content(base64_content):
 
-    Example:
-        save_base64_file(signature, "signatures")
-        -> uploads/signatures/550e8400-e29b-41d4-a716-446655440000.png
-    """
+    if "," in base64_content:
 
-    if not base64_data:
+        metadata, encoded = base64_content.split(",", 1)
+
+    else:
+
+        metadata = ""
+
+        encoded = base64_content
+
+    return metadata, base64.b64decode(encoded)
+
+
+def _extension_from_metadata(metadata):
+
+    metadata = metadata.lower()
+
+    if "image/png" in metadata:
+        return "png"
+
+    if "image/jpeg" in metadata:
+        return "jpg"
+
+    if "image/jpg" in metadata:
+        return "jpg"
+
+    if "application/pdf" in metadata:
+        return "pdf"
+
+    raise Exception(
+        f"Unsupported document type : {metadata}"
+    )
+
+
+# ---------------------------------------------------------
+# Signature
+# ---------------------------------------------------------
+
+def save_signature(
+    financial_year,
+    registration_number,
+    signature,
+):
+
+    if not signature:
+
         return None
 
-    upload_dir = upload_path
+    metadata, content = _extract_file_content(
+        signature
+    )
 
-    os.makedirs(upload_dir, exist_ok=True)
+    extension = _extension_from_metadata(
+        metadata
+    )
 
-    if "," in base64_data:
-        _, encoded = base64_data.split(",", 1)
-    else:
-        encoded = base64_data
+    directory = os.path.join(
+        REGISTRATION_UPLOAD_DIR,
+        financial_year,
+        registration_number,
+    )
 
-    file_name = f"{uuid.uuid4()}.{extension}"
+    _ensure_directory(directory)
 
-    file_path = os.path.join(upload_dir, file_name)
+    file_path = os.path.join(
+        directory,
+        f"signature.{extension}",
+    )
 
     with open(file_path, "wb") as file:
-        file.write(base64.b64decode(encoded))
+
+        file.write(content)
 
     return file_path
 
 
-def save_signature(signature_data):
-    return save_base64_file(
-        base64_data=signature_data,
-        upload_path=SIGNATURE_UPLOAD_DIR,
-        extension="png",
+# ---------------------------------------------------------
+# Guest Identity Documents
+# ---------------------------------------------------------
+
+def save_guest_document(
+    guest_id,
+    document_id,
+    document,
+):
+
+    metadata, content = _extract_file_content(
+        document
     )
+
+    extension = _extension_from_metadata(
+        metadata
+    )
+
+    directory = os.path.join(
+        GUEST_UPLOAD_DIR,
+        str(guest_id),
+    )
+
+    _ensure_directory(directory)
+
+    file_path = os.path.join(
+        directory,
+        f"{document_id}.{extension}",
+    )
+
+    with open(file_path, "wb") as file:
+
+        file.write(content)
+
+    return file_path
+
+
+# ---------------------------------------------------------
+# Cleanup
+# ---------------------------------------------------------
+
+def delete_file(path):
+
+    if path and os.path.exists(path):
+
+        os.remove(path)

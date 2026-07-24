@@ -4,7 +4,10 @@ from flask_cors import CORS
 
 from routes.extraction_routes import extraction_routes
 from routes.guest_routes import guest_routes
-from routes.checkin_routes import checkin_routes
+from routes.frontoffice.checkin_routes import checkin_routes
+from routes.room_routes import frontoffice_room
+from routes.work_queue_routes import work_queue
+from routes.frontoffice.summary_routes import frontoffice_summary
 
 app = Flask(__name__)
 
@@ -14,7 +17,9 @@ CORS(app, resources={r"/*": {"origins": "*"}})
 app.register_blueprint(extraction_routes)
 app.register_blueprint(guest_routes)
 app.register_blueprint(checkin_routes)
-
+app.register_blueprint(frontoffice_room)
+app.register_blueprint(work_queue)
+app.register_blueprint(frontoffice_summary)
 
 @app.route("/")
 def home():

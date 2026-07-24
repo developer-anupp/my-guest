@@ -4,4 +4,6 @@ export const ROUTES = {
   DECLARATION: "/declaration",
   HOUSE_RULES: "/house-rules",
   ADDITIONAL_GUESTS_DOCUMENTS: "/additional-guests",
+  FRONTOFFICE: "/front-office-dashboard",
+  CHECKIN: "/checkin-home",
 };

@@ -1,23 +1,63 @@
-from db.database import SessionLocal
+from datetime import datetime, timezone
+
 from models.check_in import CheckIn
 
+from constants.checkin_status import CheckInStatus
 
-def create_checkin(data):
 
-    session = SessionLocal()
+def checkout_guest(db, checkin_id):
 
-    try:
+    checkin = (
+        db.query(CheckIn)
+        .filter(CheckIn.id == checkin_id)
+        .first()
+    )
 
-        checkin = CheckIn(**data)
+    if checkin is None:
+        raise Exception("Check-in not found")
 
-        session.add(checkin)
+    checkin.status = CheckInStatus.CHECKED_OUT
 
-        session.commit()
+    checkin.checked_out_on = datetime.now(timezone.utc)
 
-        session.refresh(checkin)
+    db.flush()
 
-        return checkin
+    db.refresh(checkin)
 
-    finally:
+    return checkin
 
-        session.close()
+
+def create_checkin(db, data):
+
+    checkin = CheckIn(**data)
+
+    db.add(checkin)
+
+    db.flush()
+
+    db.refresh(checkin)
+
+    return checkin
+
+
+def update_checkin(db, checkin_id, data):
+
+    checkin = (
+        db.query(CheckIn)
+        .filter(CheckIn.id == checkin_id)
+        .first()
+    )
+
+    if checkin is None:
+        raise Exception("Check-in not found")
+
+    for field, value in data.items():
+
+        if value is not None:
+            setattr(checkin, field, value)
+
+    db.flush()
+
+    db.refresh(checkin)
+
+    return checkin
